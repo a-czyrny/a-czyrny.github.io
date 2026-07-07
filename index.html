@@ -2,19 +2,9 @@
 <html lang="de">
 
 <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-L8FE6HECB9"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-L8FE6HECB9');
-    </script>
-    
     <meta charset="utf-8">
-    <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Homepage von Alexander Czyrny">
 
     <title>Alexander Czyrny</title>
 
@@ -32,12 +22,112 @@
 </head>
 
 <body>
-    <div class="content">
-        <h2>Alexander Czyrny</h2>
-        <a href="https://www.xing.com/profile/Alexander_Czyrny" title="XING" target="_blank"><span class="icon-xing-square"></span></a>
-        <a href="https://www.linkedin.com/in/alexander-czyrny-a752b510a/" title="Linked in" target="_blank"><span class="icon-linkedin-square"></span></a>
-        <a href="https://github.com/a-czyrny" title="GitHub" target="_blank"><span class="icon-github-square"></span></a>
+    <div id="cookie-banner" class="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie-Einstellungen">
+        <div class="cookie-banner__text">
+            <p>Diese Website nutzt Google Analytics nur nach Ihrer Zustimmung. Sie können die Nutzung jederzeit ändern.</p>
+            <p class="cookie-banner__privacy">Weitere Informationen finden Sie in unserem kurzen <a href="/privacy.html">Datenschutz-Hinweis</a>.</p>
+        </div>
+        <div class="cookie-banner__actions">
+            <button id="accept-cookies" type="button">Akzeptieren</button>
+            <button id="deny-cookies" type="button">Ablehnen</button>
+        </div>
     </div>
+
+    <main class="content" role="main">
+        <h1>Alexander Czyrny</h1>
+        <nav aria-label="Social links">
+            <a href="https://www.xing.com/profile/Alexander_Czyrny" title="XING" target="_blank" rel="noopener noreferrer" aria-label="Besuche Alexander Czyrny auf XING"><span class="icon-xing-square" aria-hidden="true"></span></a>
+            <a href="https://www.linkedin.com/in/alexander-czyrny-a752b510a/" title="LinkedIn" target="_blank" rel="noopener noreferrer" aria-label="Besuche Alexander Czyrny auf LinkedIn"><span class="icon-linkedin-square" aria-hidden="true"></span></a>
+            <a href="https://github.com/a-czyrny" title="GitHub" target="_blank" rel="noopener noreferrer" aria-label="Besuche Alexander Czyrny auf GitHub"><span class="icon-github-square" aria-hidden="true"></span></a>
+        </nav>
+    </main>
+
+    <script>
+        (function () {
+            const storageKey = 'ga-consent';
+            const banner = document.getElementById('cookie-banner');
+            const acceptButton = document.getElementById('accept-cookies');
+            const denyButton = document.getElementById('deny-cookies');
+
+            function showBanner() {
+                if (banner) {
+                    banner.style.display = 'flex';
+                    banner.setAttribute('aria-hidden', 'false');
+                }
+            }
+
+            function hideBanner() {
+                if (banner) {
+                    banner.style.display = 'none';
+                    banner.setAttribute('aria-hidden', 'true');
+                }
+            }
+
+            function loadAnalytics() {
+                if (window.gtag) {
+                    return;
+                }
+
+                const script = document.createElement('script');
+                script.async = true;
+                script.src = 'https://www.googletagmanager.com/gtag/js?id=G-L8FE6HECB9';
+                document.head.appendChild(script);
+
+                window.dataLayer = window.dataLayer || [];
+                window.gtag = function gtag() {
+                    window.dataLayer.push(arguments);
+                };
+                window.gtag('js', new Date());
+                window.gtag('config', 'G-L8FE6HECB9');
+            }
+
+            function setConsent(choice) {
+                try {
+                    localStorage.setItem(storageKey, choice);
+                } catch (error) {
+                    console.warn('Consent could not be stored:', error);
+                }
+                hideBanner();
+
+                if (choice === 'granted') {
+                    loadAnalytics();
+                }
+            }
+
+            function attachBannerHandlers() {
+                if (!banner || !acceptButton || !denyButton) {
+                    return;
+                }
+
+                acceptButton.onclick = function () {
+                    setConsent('granted');
+                    return false;
+                };
+                denyButton.onclick = function () {
+                    setConsent('denied');
+                    return false;
+                };
+            }
+
+            try {
+                const savedChoice = localStorage.getItem(storageKey);
+                attachBannerHandlers();
+
+                if (savedChoice === 'granted') {
+                    hideBanner();
+                    loadAnalytics();
+                } else if (savedChoice === 'denied') {
+                    hideBanner();
+                } else {
+                    showBanner();
+                }
+            } catch (error) {
+                console.warn('Consent storage is unavailable:', error);
+                attachBannerHandlers();
+                showBanner();
+            }
+        })();
+    </script>
 </body>
 
 </html>
